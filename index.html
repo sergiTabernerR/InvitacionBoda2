@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos Casamos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #faf7f5;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .hero {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #a36f6f;
+      letter-spacing: 0.1em;
+    }
+    .fecha {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      color: #666;
+    }
+    .mensaje {
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+    }
+    .contador-section {
+      background-color: #1f1f1f;
+      color: #fdfdfd;
+    }
+    .contador-section h2 {
+      color: #ffc0cb;
+    }
+    .reloj {
+      font-size: 2rem;
+      color: #ffc0cb;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .historia {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border-radius: 15px;
+      padding: 1.5rem;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      color: #333;
+    }
+    .historia h2 {
+      margin-bottom: 1rem;
+      color: #a36f6f;
+    }
+    .frase-final {
+      font-style: italic;
+      font-size: 1.1rem;
+      margin-top: 2rem;
+      color: #555;
+    }
+    .imagen-final {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+    }
+    .contador-grid {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .galeria {
+      background: none !important;
+      padding: 3rem 1rem;
+      text-align: center;
+      color: #333;
+    }
+    .galeria h2 {
+      font-size: 3rem;
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+      color: #a36f6f;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3);
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .galeria-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: scale(1.3) translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .galeria-grid img:hover {
+      transform: scale(1.03);
+    }
+    .contador-grid div {
+      background-color: #2c2c2c;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 80px;
+      box-shadow: 0 0 10px rgba(255, 192, 203, 0.2);
+    }
+    .contador-grid span {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ffc0cb;
+      display: block;
+    }
+    .contador-grid small {
+      font-size: 0.9rem;
+      color: #eee;
+    }
+    .hero {
+      position: relative;
+      background: url('https://usagif.com/wp-content/uploads/gify/fireworks-10-usagif.gif') no-repeat center center/cover;
+      border-bottom: 1px solid #ddd;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: #fff;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .fuegos-container {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    .fuegos-container h1 {
+      font-size: 4rem;
+      color: #fff;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .fuegos-container .fecha {
+      font-size: 2rem;
+      margin-top: 1rem;
+      color: #ffd2d2;
+      font-weight: bold;
+    }
+    .fuegos-container .mensaje {
+      font-size: 1.8rem;
+      margin-top: 1.5rem;
+      line-height: 1.6;
+      color: #f8eaea;
+    }
+    #fuegosCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .historia-bg {
+      background: url('Fotos/fondo_boda.png') no-repeat center center/cover;
+      min-height: 100vh;
+      position: relative;
+    }
+    @keyframes aparecerZoom {
+      0% {
+        opacity: 0;
+        transform: scale(1.3) translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .galeria-grid img {
+      opacity: 0;
+      transform: scale(1.3) translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .galeria-grid img.visible {
+      animation: aparecerZoom 1.5s ease forwards;
+    }
+    .galeria-cronologica {
+      padding: 3rem 1rem;
+      background: none;
+      text-align: center;
+    }
+    .galeria-cronologica h2 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      color: #a36f6f;
+    }
+    .foto-item {
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
+      transition: all 1s ease;
+      margin: 2rem auto;
+      max-width: 600px;
+      text-align: center;
+    }
+    .foto-item img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .foto-item p {
+      margin-top: 1rem;
+      font-style: italic;
+      color: #555;
+      font-size: 1.1rem;
+    }
+    .foto-item.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body>
+<section class="hero">
+  <div class="fuegos-container">
+    <h1>🌸Nos Casamos🌸</h1>
+    <div class="fecha">12 de junio de 2026</div>
+    <p class="mensaje">
+      Y nos gustaria contar con tu presencia en este día tan especial para nosotros.
+    </p>
+    <canvas id="fuegosCanvas"></canvas>
+  </div>
+</section>
+
+<!-- Botón opcional -->
+<button id="playMusic" style="
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #a36f6f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 1000;
+">🎵 Reproducir música</button>
+
+<!-- Iframe sin src inicial -->
+<iframe id="ytplayer" type="text/html" width="0" height="0"
+  src=""
+  frameborder="0" allow="autoplay; encrypted-media"></iframe>
+
+<section class="historia-bg">
+  <div class="historia">
+    <h2>Nuestra Historia</h2>
+    <p>
+      Desde el primer Momento que nos vimos, Comenzo nuestra historia.
+      El amor despejo el temor, se convirtio en la mejor experiencia que hemos tenido en nuestras vidas juntos con cristo y seguimos aprendiendo y compartiendo nuestros sueños. 
+    </p>
+    <p class="frase-final">“El amor traspasa la distancia.”</p>
+  </div>
+</section>
+
+<section class="galeria-cronologica">
+  <h2>Algunos momentos juntos</h2>
+  <div class="foto-item"><img src="Fotos/Foto1.jpg" alt="Foto 1"><p>Primer paseo juntos</p></div>
+  <div class="foto-item"><img src="Fotos/Foto2.jpg" alt="Foto 2"><p>Una tarde inolvidable</p></div>
+  <div class="foto-item"><img src="Fotos/Foto3.jpg" alt="Foto 3"><p>Descubriendo nuevos lugares</p></div>
+  <div class="foto-item"><img src="Fotos/Foto4.jpg" alt="Foto 4"><p>Vacaciones soñadas</p></div>
+  <div class="foto-item"><img src="Fotos/Foto5.jpg" alt="Foto 5"><p>Una mirada que lo dice todo</p></div>
+  <div class="foto-item"><img src="Fotos/Foto6.jpg" alt="Foto 6"><p>Complicidad</p></div>
+  <div class="foto-item"><img src="Fotos/Foto7.jpg" alt="Foto 7"><p>Atardecer mágico</p></div>
+  <div class="foto-item"><img src="Fotos/Foto8.jpg" alt="Foto 8"><p>Nuestra sonrisa</p></div>
+  <div class="foto-item"><img src="Fotos/Foto9.jpg" alt="Foto 9"><p>Cada momento cuenta</p></div>
+  <div class="foto-item"><img src="Fotos/Fotos10.jpg" alt="Foto 10"><p>El viaje continúa</p></div>
+</section>
+
+<section class="contador-section">
+  <h2>Cuenta regresiva</h2>
+  <div class="contador-grid">
+    <div><span id="dias">0</span><small>días</small></div>
+    <div><span id="horas">0</span><small>horas</small></div>
+    <div><span id="minutos">0</span><small>minutos</small></div>
+    <div><span id="segundos">0</span><small>segundos</small></div>
+  </div>
+</section>
+
+<script>
+const fechaBoda = new Date(2026, 5, 12, 0, 0, 0);
+
+function actualizarContador() {
+  const ahora = new Date();
+  const diferencia = fechaBoda - ahora;
+  if (diferencia <= 0) {
+    document.querySelector(".contador-grid").innerHTML = "<h3>¡Hoy es el gran día!</h3>";
+    return;
+  }
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+  const segundos = Math.floor((diferencia / 1000) % 60);
+
+  document.getElementById("dias").textContent = dias;
+  document.getElementById("horas").textContent = horas.toString().padStart(2, '0');
+  document.getElementById("minutos").textContent = minutos.toString().padStart(2, '0');
+  document.getElementById("segundos").textContent = segundos.toString().padStart(2, '0');
+}
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+// Fuegos artificiales
+const canvas = document.getElementById('fuegosCanvas');
+const ctx = canvas.getContext('2d');
+let fireworks = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = document.querySelector('.hero').offsetHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+class Firework {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height;
+    this.radius = 2;
+    this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+    this.speed = Math.random() * 3 + 2;
+    this.alpha = 1;
+  }
+  update() { this.y -= this.speed; this.alpha -= 0.015; }
+  draw() {
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, 2 * Math.PI);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (Math.random() < 0.1) fireworks.push(new Firework());
+  fireworks.forEach((fw, i) => {
+    fw.update(); fw.draw();
+    if (fw.alpha <= 0) fireworks.splice(i, 1);
+  });
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+// Música: se activa en el primer toque/clic/tecla
+function startMusic() {
+  const player = document.getElementById('ytplayer');
+  if (!player.dataset.started) {
+    player.src = "https://www.youtube.com/embed/OztF4T5FSnQ?autoplay=1&loop=1&playlist=OztF4T5FSnQ";
+    player.dataset.started = "1";
+    const btn = document.getElementById('playMusic');
+    if (btn) btn.style.display = 'none';
+  }
+}
+window.addEventListener('pointerdown', startMusic, { once: true });
+window.addEventListener('keydown', startMusic, { once: true });
+document.getElementById('playMusic').addEventListener('click', startMusic);
+
+// Animación de fotos
+const fotos = document.querySelectorAll('.foto-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+fotos.forEach(foto => observer.observe(foto));
+</script>
+</body>
+</html>
