@@ -111,20 +111,19 @@ const Boda = () => {
     window.location.href = `mailto:${emailDestino}?subject=${asunto}&body=${cuerpo}`;
   };
 
-  const fotos = [
-    { src: "Fotos/Foto1.jpg", txt: "Nuestra Rosa Eterna" },
-    { src: "Fotos/Foto2.jpg", txt: "Un Cuento de Amor" },
-    { src: "Fotos/Foto3.jpg", txt: "Caminando al Castillo" },
-    { src: "Fotos/Foto4.jpg", txt: "Momentos Mágicos" },
-    { src: "Fotos/Foto5.jpg", txt: "Bajo la Luz de las Velas" },
-    { src: "Fotos/Foto6.jpg", txt: "Yendo a Disney!!!" },
-    { src: "Fotos/Foto7.jpg", txt: "Bibidi-Babidi-Bu" },
-    { src: "Fotos/Foto8.jpg", txt: "Sonrisas Compartidas" },
-    { src: "Fotos/Foto9.jpg", txt: "Disfrutando Juntos" },
-    { src: "Fotos/Foto10.jpg", txt: "Promesas" },
-    { src: "Fotos/Foto11.jpg", txt: "Hacia el Futuro" },
-  ];
-
+const fotos = [
+  { src: "/Fotos/Foto1.jpg", txt: "Nuestra Rosa Eterna" },
+  { src: "/Fotos/Foto2.jpg", txt: "Un Cuento de Amor" },
+  { src: "/Fotos/Foto3.jpg", txt: "Caminando al Castillo" },
+  { src: "/Fotos/Foto4.jpg", txt: "Momentos Mágicos" },
+  { src: "/Fotos/Foto5.jpg", txt: "Bajo la Luz de las Velas" },
+  { src: "/Fotos/Foto6.jpg", txt: "Yendo a Disney!!!" },
+  { src: "/Fotos/Foto7.jpg", txt: "Bibidi-Babidi-Bu" },
+  { src: "/Fotos/Foto8.jpg", txt: "Sonrisas Compartidas" },
+  { src: "/Fotos/Foto9.jpg", txt: "Disfrutando Juntos" },
+  { src: "/Fotos/Foto10.jpg", txt: "Promesas" },
+  { src: "/Fotos/Foto11.jpg", txt: "Hacia el Futuro" },
+];
   return (
     <div className="relative w-full bg-[#faf7f5] font-serif transition-all duration-1000 overflow-x-hidden selection:bg-[#d4af37] selection:text-white">
       
@@ -159,8 +158,10 @@ const Boda = () => {
 
           {/* HISTORIA - CASTILLO */}
           <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-             <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('Fotos/fondo_boda.png')" }}>
-               <div className="absolute inset-0 bg-black/40"></div>
+<div 
+  className="absolute inset-0 bg-cover bg-center" 
+  style={{ backgroundImage: "url('/Fotos/fondo_boda.png')" }} 
+>               <div className="absolute inset-0 bg-black/40"></div>
              </div>
              <div className="relative z-10 max-w-2xl mx-6 bg-white/10 backdrop-blur-xl p-10 md:p-16 rounded-3xl shadow-2xl border border-white/20 text-center text-white my-20">
               <h2 className="text-4xl text-[#d4af37] mb-8 italic">Érase una vez...</h2>
