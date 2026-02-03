@@ -103,7 +103,7 @@ const Boda = () => {
     if (!formData.nombre) return alert("Por favor, escribe tu nombre.");
 
     // Aquí defines tu correo real
-    const emailDestino = "sergitabernerrsalle@GMAIL.COM"; 
+    const emailDestino = "bodaaylensergi@gmail.com"; 
     
     const asunto = `Confirmación Boda: ${formData.nombre}`;
     const cuerpo = `Hola Sergi y Aylen,%0D%0A%0D%0A¡Qué ilusión! Confirmo mi asistencia a vuestra boda.%0D%0A%0D%0A👤 Invitado: ${formData.nombre}%0D%0A👥 Acompañantes extra: ${formData.acompanantes}%0D%0A💌 Mensaje: ${formData.mensaje}%0D%0A%0D%0A¡Nos vemos en el castillo!`;
